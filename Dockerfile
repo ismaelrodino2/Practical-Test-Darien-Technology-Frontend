@@ -1,32 +1,20 @@
-# 1. Imagem base
-FROM node:18-alpine AS builder
+# Imagem base para desenvolvimento
+FROM node:22-alpine
 
-# 2. Diretório da app
+# Diretório da app
 WORKDIR /app
 
-# 3. Instalar deps
+# Instalar pnpm globalmente
+RUN npm install -g pnpm
+
+# Copiar arquivos de dependências
 COPY package.json pnpm-lock.yaml ./
-RUN npm install -g pnpm \
-    && pnpm install
 
-# 4. Copiar o resto do projeto
-COPY . .
+# Instalar todas as dependências (incluindo devDependencies para desenvolvimento)
+RUN pnpm install
 
-# 5. Build da aplicação
-RUN pnpm build
-
-# 6. Segunda etapa, mais leve
-FROM node:18-alpine AS runner
-WORKDIR /app
-
-ENV NODE_ENV=production
-
-COPY --from=builder /app/.next ./.next
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/public ./public
-
-RUN npm install -g pnpm && pnpm install --prod
-
+# Expor a porta
 EXPOSE 3000
 
-CMD ["pnpm", "start"]
+# Comando padrão (será sobrescrito pelo docker-compose para dev)
+CMD ["pnpm", "dev"]

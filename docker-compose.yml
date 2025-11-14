@@ -1,15 +1,12 @@
-version: "3.9"
-
 services:
   web:
     build: .
     container_name: coworking_front
     ports:
       - "3000:3000"
-    environment:
-      NEXT_PUBLIC_API_BASE_URL: "http://localhost:8080"
-      API_KEY: "xxxxx"
     volumes:
       - .:/app
       - /app/node_modules
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: "http://localhost:3000/api"
     command: sh -c "pnpm dev"
