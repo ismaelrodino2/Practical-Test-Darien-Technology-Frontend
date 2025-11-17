@@ -7,6 +7,43 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+      - /app/.next
     environment:
-      NEXT_PUBLIC_API_BASE_URL: "http://localhost:3000/api"
-    command: sh -c "pnpm dev"
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+      - NEXT_PUBLIC_API_KEY=${NEXT_PUBLIC_API_KEY:-}
+    command: sh -c "pnpm dev --webpack"
+    env_file:
+      - .env
+    develop:
+      watch:
+        - action: sync
+          path: ./app
+          target: /app/app
+        - action: sync
+          path: ./components
+          target: /app/components
+        - action: sync
+          path: ./lib
+          target: /app/lib
+        - action: sync
+          path: ./types
+          target: /app/types
+        - action: sync
+          path: ./public
+          target: /app/public
+        - action: sync
+          path: ./next.config.ts
+          target: /app/next.config.ts
+        - action: sync
+          path: ./tsconfig.json
+          target: /app/tsconfig.json
+        - action: sync
+          path: ./tailwind.config.*
+          target: /app
+        - action: sync
+          path: ./postcss.config.*
+          target: /app
+        - action: rebuild
+          path: ./package.json
+        - action: rebuild
+          path: ./pnpm-lock.yaml
