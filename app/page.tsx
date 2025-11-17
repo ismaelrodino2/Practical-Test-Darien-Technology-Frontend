@@ -64,6 +64,7 @@ export default function Home() {
 
           <Link
             href="/admin"
+            prefetch={false}
             className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow group md:col-span-2 lg:col-span-1"
           >
             <div className="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-orange-200 transition-colors">

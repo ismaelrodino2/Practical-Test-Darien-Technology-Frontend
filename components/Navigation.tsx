@@ -33,6 +33,7 @@ export default function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={item.href === '/admin' ? false : true}
                   className={`px-4 py-2 rounded-lg transition-colors flex items-center gap-2 ${
                     isActive
                       ? 'bg-blue-100 text-blue-700 font-medium'

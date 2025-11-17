@@ -1,7 +1,6 @@
 // Custom React hooks for API calls
 
 import { useState, useEffect, useCallback } from 'react';
-import { apiClient } from '@/lib/api';
 import type { ApiError } from '@/types';
 
 interface UseApiState<T> {
