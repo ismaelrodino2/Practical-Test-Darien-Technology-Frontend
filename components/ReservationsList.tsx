@@ -8,7 +8,7 @@ import type { ReservationsResponse } from '@/types';
 import ReservationCard from './ReservationCard';
 import Link from 'next/link';
 import { Plus, ChevronLeft, ChevronRight } from 'lucide-react';
-import { apiClient } from '@/lib/api';
+import { deleteReservationAction } from '@/app/actions';
 
 interface ReservationsListProps {
   initialData: ReservationsResponse;
@@ -29,16 +29,17 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
     }
 
     setDeletingId(id);
-    try {
-      await apiClient.deleteReservation(id);
+    const result = await deleteReservationAction(id);
+    
+    if (result.success) {
       startTransition(() => {
         router.refresh();
       });
-    } catch (err: any) {
-      alert(`Error deleting reservation: ${err.message || 'Unknown error'}`);
-    } finally {
-      setDeletingId(null);
+    } else {
+      alert(`Error deleting reservation: ${result.error.message || 'Unknown error'}`);
     }
+    
+    setDeletingId(null);
   };
 
   const handlePageChange = (newPage: number) => {

@@ -7,8 +7,7 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { apiClient } from '@/lib/api';
-import { revalidateReservations } from '@/app/actions';
+import { createReservationAction } from '@/app/actions';
 import type { Space, ApiError } from '@/types';
 import ErrorAlert from './ErrorAlert';
 import {
@@ -89,16 +88,16 @@ export default function CreateReservationForm({
 
     const selectedSpace = spaces.find((s) => s.id === values.spaceId);
 
-    try {
-      await apiClient.createReservation({
-        spaceId: values.spaceId,
-        locationId: selectedSpace?.locationId ?? '1',
-        clientEmail: values.clientEmail,
-        reservationAt: new Date().toISOString(),
-        startsAt: new Date(values.startsAt).toISOString(),
-        endsAt: new Date(values.endsAt).toISOString(),
-      });
+    const result = await createReservationAction({
+      spaceId: values.spaceId,
+      locationId: selectedSpace?.locationId ?? '1',
+      clientEmail: values.clientEmail,
+      reservationAt: new Date().toISOString(),
+      startsAt: new Date(values.startsAt).toISOString(),
+      endsAt: new Date(values.endsAt).toISOString(),
+    });
 
+    if (result.success) {
       setSuccess(true);
       form.reset({
         spaceId: preselectedSpaceId || '',
@@ -106,9 +105,6 @@ export default function CreateReservationForm({
         startsAt: '',
         endsAt: '',
       });
-
-      // Revalidate reservations cache
-      await revalidateReservations();
 
       setTimeout(() => {
         setSuccess(false);
@@ -118,11 +114,11 @@ export default function CreateReservationForm({
           router.push('/reservations');
         }
       }, 1500);
-    } catch (err: any) {
-      setError(err);
-    } finally {
-      setSubmitting(false);
+    } else {
+      setError(result.error);
     }
+    
+    setSubmitting(false);
   };
 
   return (
