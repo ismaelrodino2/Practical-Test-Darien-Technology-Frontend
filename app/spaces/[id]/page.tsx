@@ -20,7 +20,7 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
     space = await getSpaceById(id);
   } catch (err: any) {
     error = {
-      message: err.message || 'Error al cargar el espacio',
+      message: err.message || 'Error loading space',
       status: err.status,
     };
     
@@ -34,11 +34,11 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
       <div className="container mx-auto px-4 py-8">
         <ErrorAlert error={error} />
         <Link
-          href="/espacios"
+          href="/spaces"
           className="text-blue-600 hover:text-blue-800 inline-flex items-center gap-2 mt-4"
         >
           <ArrowLeft className="w-4 h-4" />
-          Volver a espacios
+          Back to spaces
         </Link>
       </div>
     );
@@ -49,17 +49,17 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
   }
 
   const getTypeLabel = (tipo: string) => {
-    return tipo === 'sala_reunion' ? 'Sala de Reunión' : 'Espacio Compartido';
+    return tipo === 'sala_reunion' ? 'Meeting Room' : 'Shared Space';
   };
 
   return (
     <div className="container mx-auto px-4 py-8">
       <Link
-        href="/espacios"
+        href="/spaces"
         className="text-blue-600 hover:text-blue-800 inline-flex items-center gap-2 mb-6"
       >
         <ArrowLeft className="w-4 h-4" />
-        Volver a espacios
+        Back to spaces
       </Link>
 
       <div className="bg-white rounded-lg shadow-lg p-8 max-w-4xl">
@@ -67,14 +67,14 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
           <div>
             <h1 className="text-3xl font-bold text-gray-900 mb-2">{space.name}</h1>
             <p className="text-gray-600 text-lg">
-              Espacio en ubicación #{space.locationId}
+              Space at location #{space.locationId}
             </p>
           </div>
         </div>
 
         {space.description && (
           <div className="mb-6">
-            <h2 className="text-xl font-semibold text-gray-900 mb-3">Descripción</h2>
+            <h2 className="text-xl font-semibold text-gray-900 mb-3">Description</h2>
             <p className="text-gray-700 leading-relaxed">{space.description}</p>
           </div>
         )}
@@ -83,9 +83,9 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
           <div className="flex items-center gap-3">
             <Users className="w-6 h-6 text-gray-500" />
             <div>
-              <p className="text-sm text-gray-500">Capacidad</p>
+              <p className="text-sm text-gray-500">Capacity</p>
               <p className="text-lg font-semibold text-gray-900">
-                {space.capacity} personas
+                {space.capacity} {space.capacity === 1 ? 'person' : 'people'}
               </p>
             </div>
           </div>
@@ -94,7 +94,7 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
             <div className="flex items-center gap-3">
               <MapPin className="w-6 h-6 text-gray-500" />
               <div>
-                <p className="text-sm text-gray-500">Referencia</p>
+                <p className="text-sm text-gray-500">Reference</p>
                 <p className="text-lg font-semibold text-gray-900">{space.reference}</p>
               </div>
             </div>
@@ -103,10 +103,10 @@ export default async function SpaceDetailsPage({ params }: SpaceDetailsPageProps
 
         <div className="pt-6 border-t border-gray-200">
           <Link
-            href={`/reservas/nueva?espacio_id=${space.id}`}
+            href={`/reservations/new?space_id=${space.id}`}
             className="inline-block bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium"
           >
-            Reservar este espacio
+            Reserve this space
           </Link>
         </div>
       </div>

@@ -156,6 +156,18 @@ class ApiClient {
       : '/telemetry';
     return this.request<TelemetryData[]>(endpoint);
   }
+
+  // PUT /api/device/:officeId/desired?siteId=:siteId
+  async updateDesiredParameters(
+    officeId: string,
+    siteId: string,
+    parameters: { samplingIntervalSec?: number; co2_alert_threshold?: number }
+  ): Promise<void> {
+    return this.request<void>(`/device/${officeId}/desired?siteId=${siteId}`, {
+      method: 'PUT',
+      body: parameters,
+    });
+  }
 }
 
 // Export singleton instance

@@ -13,7 +13,7 @@ interface SpaceCardProps {
 export default function SpaceCard({ space }: SpaceCardProps) {
   return (
     <Link
-      href={`/espacios/${space.id}`}
+      href={`/spaces/${space.id}`}
       className="block bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow p-6 border border-gray-200"
     >
       <div className="flex items-start justify-between mb-3">
@@ -27,7 +27,7 @@ export default function SpaceCard({ space }: SpaceCardProps) {
       <div className="flex items-center gap-4 text-sm text-gray-600">
         <div className="flex items-center gap-1">
           <Users className="w-4 h-4" />
-          <span>{space.capacity} personas</span>
+          <span>{space.capacity} {space.capacity === 1 ? 'person' : 'people'}</span>
         </div>
         {space.reference && (
           <div className="flex items-center gap-1">

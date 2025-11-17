@@ -21,7 +21,7 @@ export default async function ReservationsPage({ searchParams }: ReservationsPag
     response = await getReservations(page, pageSize);
   } catch (err: any) {
     error = {
-      message: err.message || 'Error al cargar las reservas',
+      message: err.message || 'Error loading reservations',
       status: err.status,
     };
   }

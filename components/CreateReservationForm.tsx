@@ -2,14 +2,15 @@
 
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { apiClient } from '@/lib/api';
+import { revalidateReservations } from '@/app/actions';
 import type { Space, ApiError } from '@/types';
 import ErrorAlert from './ErrorAlert';
-import LoadingSpinner from './LoadingSpinner';
 import {
   Form,
   FormControl,
@@ -23,37 +24,38 @@ import { Input } from './ui/input';
 import { Button } from './ui/button';
 
 interface CreateReservationFormProps {
-  onSuccess?: () => void;
+  spaces: Space[];
   preselectedSpaceId?: string;
+  onSuccess?: () => void;
 }
 
 const reservationSchema = z
   .object({
-    spaceId: z.string().min(1, 'Por favor selecciona un espacio'),
-    clientEmail: z.string().email('Por favor ingresa un email válido'),
-    startsAt: z.string().min(1, 'La fecha de inicio es requerida'),
-    endsAt: z.string().min(1, 'La fecha de fin es requerida'),
+    spaceId: z.string().min(1, 'Please select a space'),
+    clientEmail: z.string().email('Please enter a valid email'),
+    startsAt: z.string().min(1, 'Start date and time is required'),
+    endsAt: z.string().min(1, 'End date and time is required'),
   })
   .refine(
     (data) => {
       if (!data.startsAt || !data.endsAt) return true;
-      const inicio = new Date(data.startsAt);
-      const fin = new Date(data.endsAt);
-      return fin > inicio;
+      const start = new Date(data.startsAt);
+      const end = new Date(data.endsAt);
+      return end > start;
     },
     {
-      message: 'La fecha de fin debe ser posterior a la fecha de inicio',
+      message: 'End date and time must be after start date and time',
       path: ['endsAt'],
     }
   )
   .refine(
     (data) => {
       if (!data.startsAt) return true;
-      const inicio = new Date(data.startsAt);
-      return inicio > new Date();
+      const start = new Date(data.startsAt);
+      return start > new Date();
     },
     {
-      message: 'La fecha de inicio no puede ser en el pasado',
+      message: 'Start date and time cannot be in the past',
       path: ['startsAt'],
     }
   );
@@ -61,11 +63,11 @@ const reservationSchema = z
 type ReservationFormValues = z.infer<typeof reservationSchema>;
 
 export default function CreateReservationForm({
-  onSuccess,
+  spaces,
   preselectedSpaceId,
+  onSuccess,
 }: CreateReservationFormProps) {
-  const [spaces, setSpaces] = useState<Space[]>([]);
-  const [loading, setLoading] = useState(true);
+  const router = useRouter();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
   const [success, setSuccess] = useState(false);
@@ -79,24 +81,6 @@ export default function CreateReservationForm({
       endsAt: '',
     },
   });
-
-  useEffect(() => {
-    const fetchSpaces = async () => {
-      try {
-        const data = await apiClient.getSpaces();
-        setSpaces(data);
-        if (preselectedSpaceId) {
-          form.setValue('spaceId', preselectedSpaceId);
-        }
-      } catch (err: any) {
-        setError(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchSpaces();
-  }, [preselectedSpaceId, form]);
 
   const handleSubmit = async (values: ReservationFormValues) => {
     setError(null);
@@ -123,9 +107,16 @@ export default function CreateReservationForm({
         endsAt: '',
       });
 
+      // Revalidate reservations cache
+      await revalidateReservations();
+
       setTimeout(() => {
         setSuccess(false);
-        onSuccess?.();
+        if (onSuccess) {
+          onSuccess();
+        } else {
+          router.push('/reservations');
+        }
       }, 1500);
     } catch (err: any) {
       setError(err);
@@ -133,10 +124,6 @@ export default function CreateReservationForm({
       setSubmitting(false);
     }
   };
-
-  if (loading) {
-    return <LoadingSpinner />;
-  }
 
   return (
     <Form {...form}>
@@ -148,7 +135,7 @@ export default function CreateReservationForm({
 
         {success && (
           <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-lg">
-            ¡Reserva creada exitosamente!
+            Reservation created successfully!
           </div>
         )}
 
@@ -157,7 +144,7 @@ export default function CreateReservationForm({
           name="spaceId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Espacio *</FormLabel>
+              <FormLabel>Space *</FormLabel>
               <Select
                 disabled={!!preselectedSpaceId || submitting}
                 onValueChange={field.onChange}
@@ -165,7 +152,7 @@ export default function CreateReservationForm({
               >
                 <FormControl>
                   <SelectTrigger>
-                    <SelectValue placeholder="Selecciona un espacio" />
+                    <SelectValue placeholder="Select a space" />
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
@@ -190,7 +177,7 @@ export default function CreateReservationForm({
               <FormControl>
                 <Input
                   type="email"
-                  placeholder="cliente@ejemplo.com"
+                  placeholder="client@example.com"
                   disabled={submitting}
                   {...field}
                 />
@@ -206,7 +193,7 @@ export default function CreateReservationForm({
             name="startsAt"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Fecha y Hora de Inicio *</FormLabel>
+                <FormLabel>Start Date and Time *</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -224,7 +211,7 @@ export default function CreateReservationForm({
             name="endsAt"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Fecha y Hora de Fin *</FormLabel>
+                <FormLabel>End Date and Time *</FormLabel>
                 <FormControl>
                   <Input
                     type="datetime-local"
@@ -243,7 +230,7 @@ export default function CreateReservationForm({
           disabled={submitting}
           className="w-full"
         >
-          {submitting ? 'Creando reserva...' : 'Crear Reserva'}
+          {submitting ? 'Creating reservation...' : 'Create Reservation'}
         </Button>
       </form>
     </Form>

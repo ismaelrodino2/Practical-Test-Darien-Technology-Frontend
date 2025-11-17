@@ -15,7 +15,6 @@ interface ReservationsListProps {
 }
 
 export default function ReservationsList({ initialData }: ReservationsListProps) {
-  console.log("initialData",initialData)
   const router = useRouter();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
@@ -25,7 +24,7 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
   const pageSize = 10;
 
   const handleDelete = async (id: string) => {
-    if (!confirm('¿Estás seguro de que deseas eliminar esta reserva?')) {
+    if (!confirm('Are you sure you want to delete this reservation?')) {
       return;
     }
 
@@ -36,7 +35,7 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
         router.refresh();
       });
     } catch (err: any) {
-      alert(`Error al eliminar la reserva: ${err.message || 'Error desconocido'}`);
+      alert(`Error deleting reservation: ${err.message || 'Unknown error'}`);
     } finally {
       setDeletingId(null);
     }
@@ -46,7 +45,7 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
     if (newPage >= 1 && newPage <= initialData.pagination.total_pages) {
       const params = new URLSearchParams(searchParams.toString());
       params.set('page', newPage.toString());
-      router.push(`/reservas?${params.toString()}`);
+      router.push(`/reservations?${params.toString()}`);
     }
   };
 
@@ -54,17 +53,17 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
     <>
       <div className="flex items-center justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Reservas</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Reservations</h1>
           <p className="text-gray-600 mt-2">
-            Gestiona tus reservas existentes
+            Manage your existing reservations
           </p>
         </div>
         <Link
-          href="/reservas/nueva"
+          href="/reservations/new"
           className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
         >
           <Plus className="w-5 h-5" />
-          Nueva Reserva
+          New Reservation
         </Link>
       </div>
 
@@ -85,9 +84,9 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
           {initialData.pagination.total_pages > 1 && (
             <div className="flex items-center justify-between bg-white rounded-lg shadow-md p-4">
               <div className="text-sm text-gray-600">
-                Mostrando {((page - 1) * pageSize) + 1} -{' '}
-                {Math.min(page * pageSize, initialData.pagination.total)} de{' '}
-                {initialData.pagination.total} reservas
+                Showing {((page - 1) * pageSize) + 1} -{' '}
+                {Math.min(page * pageSize, initialData.pagination.total)} of{' '}
+                {initialData.pagination.total} reservations
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -96,17 +95,17 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
                   className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
                 >
                   <ChevronLeft className="w-4 h-4" />
-                  Anterior
+                  Previous
                 </button>
                 <span className="px-4 py-2 text-gray-700">
-                  Página {page} de {initialData.pagination.total_pages}
+                  Page {page} of {initialData.pagination.total_pages}
                 </span>
                 <button
                   onClick={() => handlePageChange(page + 1)}
                   disabled={page === initialData.pagination.total_pages || isPending}
                   className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1"
                 >
-                  Siguiente
+                  Next
                   <ChevronRight className="w-4 h-4" />
                 </button>
               </div>
@@ -115,12 +114,12 @@ export default function ReservationsList({ initialData }: ReservationsListProps)
         </>
       ) : (
         <div className="text-center py-12 bg-white rounded-lg shadow-md">
-          <p className="text-gray-600 mb-4">No hay reservas registradas.</p>
+          <p className="text-gray-600 mb-4">No reservations registered.</p>
           <Link
-            href="/reservas/nueva"
+            href="/reservations/new"
             className="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors"
           >
-            Crear primera reserva
+            Create first reservation
           </Link>
         </div>
       )}

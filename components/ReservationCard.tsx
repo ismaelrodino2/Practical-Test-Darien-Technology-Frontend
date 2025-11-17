@@ -18,7 +18,7 @@ export default function ReservationCard({
 }: ReservationCardProps) {
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString('es-ES', {
+    return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
       day: 'numeric',
@@ -27,7 +27,7 @@ export default function ReservationCard({
 
   const formatTime = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleTimeString('es-ES', {
+    return date.toLocaleTimeString('en-US', {
       hour: '2-digit',
       minute: '2-digit',
     });
@@ -38,7 +38,7 @@ export default function ReservationCard({
       <div className="flex items-start justify-between mb-4">
         <div className="flex-1">
           <h3 className="text-lg font-semibold text-gray-900 mb-1">
-            {reservation.space?.name || `Reserva #${reservation.id.slice(0, 8)}`}
+            {reservation.space?.name || `Reservation #${reservation.id.slice(0, 8)}`}
           </h3>
         </div>
         {onDelete && (
@@ -46,7 +46,7 @@ export default function ReservationCard({
             onClick={() => onDelete(reservation.id)}
             disabled={deleting}
             className="text-red-600 hover:text-red-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-            aria-label="Eliminar reserva"
+            aria-label="Delete reservation"
           >
             <Trash2 className="w-5 h-5" />
           </button>

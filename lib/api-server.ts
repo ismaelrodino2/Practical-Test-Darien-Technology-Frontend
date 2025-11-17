@@ -68,34 +68,32 @@ export async function getReservations(
     pageSize: String(pageSize),
   });
 
-  const res = await fetch(
-    `${API_BASE_URL}/reservations?${searchParams.toString()}`,
-    {
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': API_KEY,
-      },
-      next: { revalidate: 5 },
-    }
-  );
+  const url = `${API_BASE_URL}/reservations?${searchParams.toString()}`;
+  const res = await fetch(url, {
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': API_KEY,
+    },
+    next: { tags: ['reservations'] },
+  });
 
   const backend = await handleResponse<{
     data: Reservation[];
-    meta: {
-      total: number;
+    pagination: {
       page: number;
       pageSize: number;
+      total: number;
       totalPages: number;
     };
   }>(res);
 
   return {
-    data: backend.data,
+    data: backend.data || [],
     pagination: {
-      total: backend.meta.total,
-      page: backend.meta.page,
-      page_size: backend.meta.pageSize,
-      total_pages: backend.meta.totalPages,
+      total: backend.pagination?.total || 0,
+      page: backend.pagination?.page || 1,
+      page_size: backend.pagination?.pageSize || 10,
+      total_pages: backend.pagination?.totalPages || 0,
     },
   };
 }

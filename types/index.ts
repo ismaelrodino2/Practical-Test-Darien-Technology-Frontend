@@ -31,7 +31,9 @@ export interface ReservationsResponse {
 }
 
 export interface TelemetryData {
-  spaceId: string;
+  spaceId?: string; // Deprecated, use siteId and officeId
+  siteId: string;
+  officeId: string;
   timestamp: string;
   temperature?: number;
   humidity?: number;
@@ -40,6 +42,35 @@ export interface TelemetryData {
   noise?: number;
   co2?: number;
   power?: number;
+}
+
+export interface Alert {
+  id: string;
+  officeId: string;
+  kind: string;
+  status: 'OPEN' | 'RESOLVED';
+  startedAt: string;
+  resolvedAt: string | null;
+  metaJson?: {
+    co2_ppm?: number;
+    threshold?: number;
+    occupancy?: number;
+    [key: string]: any;
+  };
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AlertMessage {
+  type: 'alert_opened' | 'alert_resolved';
+  officeId: string;
+  kind: string;
+  alert: Alert;
+}
+
+export interface DesiredParameters {
+  samplingIntervalSec?: number;
+  co2_alert_threshold?: number;
 }
 
 export interface ApiError {

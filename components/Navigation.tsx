@@ -10,9 +10,9 @@ export default function Navigation() {
   const pathname = usePathname();
 
   const navItems = [
-    { href: '/', label: 'Inicio', icon: Home },
-    { href: '/espacios', label: 'Espacios', icon: MapPin },
-    { href: '/reservas', label: 'Reservas', icon: Calendar },
+    { href: '/', label: 'Home', icon: Home },
+    { href: '/spaces', label: 'Spaces', icon: MapPin },
+    { href: '/reservations', label: 'Reservations', icon: Calendar },
     { href: '/admin', label: 'Admin', icon: Settings },
   ];
 
@@ -21,7 +21,7 @@ export default function Navigation() {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="text-xl font-bold text-gray-900">
-            Sistema de Reservas
+            Reservation System
           </Link>
           <div className="flex items-center gap-1">
             {navItems.map((item) => {

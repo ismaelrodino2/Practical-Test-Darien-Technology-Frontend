@@ -9,56 +9,56 @@ export default function Home() {
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold text-gray-900 mb-4">
-            Sistema de Gestión de Reservas
+            Reservation Management System
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Gestiona las reservas de espacios de coworking de manera eficiente
+            Manage coworking space reservations efficiently
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
           <Link
-            href="/espacios"
+            href="/spaces"
             className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow group"
           >
             <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-blue-200 transition-colors">
               <MapPin className="w-8 h-8 text-blue-600" />
             </div>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              Ver Espacios
+              View Spaces
             </h2>
             <p className="text-gray-600">
-              Explora los espacios disponibles para reservar
+              Explore available spaces to reserve
             </p>
           </Link>
 
           <Link
-            href="/reservas"
+            href="/reservations"
             className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow group"
           >
             <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-green-200 transition-colors">
               <Calendar className="w-8 h-8 text-green-600" />
             </div>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              Mis Reservas
+              My Reservations
             </h2>
             <p className="text-gray-600">
-              Gestiona y visualiza todas tus reservas existentes
+              Manage and view all your existing reservations
             </p>
           </Link>
 
           <Link
-            href="/reservas/nueva"
+            href="/reservations/new"
             className="bg-white rounded-lg shadow-lg p-8 hover:shadow-xl transition-shadow group"
           >
             <div className="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mb-4 group-hover:bg-purple-200 transition-colors">
               <HomeIcon className="w-8 h-8 text-purple-600" />
             </div>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              Nueva Reserva
+              New Reservation
             </h2>
             <p className="text-gray-600">
-              Crea una nueva reserva para un espacio
+              Create a new reservation for a space
             </p>
           </Link>
 
@@ -70,10 +70,10 @@ export default function Home() {
               <Settings className="w-8 h-8 text-orange-600" />
             </div>
             <h2 className="text-xl font-semibold text-gray-900 mb-2">
-              Panel de Administración
+              Admin Dashboard
             </h2>
             <p className="text-gray-600">
-              Dashboard en tiempo real con telemetría IoT
+              Real-time dashboard with IoT telemetry
             </p>
           </Link>
         </div>
