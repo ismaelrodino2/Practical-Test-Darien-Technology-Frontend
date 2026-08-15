@@ -1,108 +1,242 @@
-# Reservation Management System - Coworking
+# Workspace Reservation System — Frontend
 
-Reservation management system for coworking spaces with Next.js, React, and TypeScript. Features space visualization, reservation management, and real-time IoT telemetry monitoring.
+> **Next.js + React frontend built as part of a 2-day full-stack + IoT technical assessment.**
 
-## 📋 Features
+Frontend for a coworking workspace reservation system developed as part of a **Darien Technology technical assessment**.
 
-- **Space Management**: View and explore available spaces
-- **Reservation System**: Create, view, and manage reservations with pagination
-- **Admin Dashboard**: Real-time IoT telemetry monitoring (temperature, humidity, CO₂, occupancy, power)
-- **Device Configuration**: Update device parameters (sampling interval, CO₂ threshold)
+The application provides workspace discovery, reservation management, validation and error handling, plus an admin dashboard that receives IoT telemetry in real time.
 
-## 🚀 Quick Start
+**Backend:** [Practical-Test-Darien-Technology-Backend](https://github.com/ismaelrodino2/Practical-Test-Darien-Technology-Backend)
 
-### Prerequisites
+---
 
-- Node.js 18+ and pnpm (or npm/yarn)
-- Docker and Docker Compose (optional)
+## Tech Stack
 
-### Local Installation
+* Next.js 16
+* React 19
+* TypeScript
+* Tailwind CSS
+* React Hook Form
+* Zod
+* Lucide React
+* WebSockets
+* Docker
+* Docker Compose
 
-1. **Install dependencies**
-   ```bash
-   pnpm install
-   ```
+---
 
-2. **Configure environment variables**
-   
-   Create a `.env` file:
-   ```env
-   NEXT_PUBLIC_API_BASE_URL=http://localhost:3009/api
-   API_KEY=your_api_key_here
-   NEXT_PUBLIC_WS_BASE_URL=ws://localhost:3009/telemetry
-   ```
-   
-   **Note**: Use `API_KEY` (without `NEXT_PUBLIC_`) to keep the API key server-side only. The key is never exposed to the client bundle.
+## Features
 
-3. **Run development server**
-   ```bash
-   pnpm dev
-   ```
+### Workspace Management
 
-4. **Open** `http://localhost:3000`
+Browse and inspect the coworking spaces available through the backend API.
 
-### Docker
+### Reservation Management
 
-1. **Create `.env` file** (same as above)
+Users can:
 
-2. **Run with Docker Compose**
-   ```bash
-   docker-compose up --build
-   ```
+* View existing reservations
+* Navigate reservations with pagination
+* Create new reservations
+* Delete reservations
+* Receive feedback when API operations fail
 
-3. **Open** `http://localhost:3000`
+Forms are implemented with **React Hook Form** and **Zod** for validation.
 
-**Useful commands:**
-- Stop: `docker-compose down`
-- Background: `docker-compose up -d`
-- Logs: `docker-compose logs -f web`
+---
 
-Hot reload is enabled by default with Docker Compose Watch.
+## Real-Time IoT Dashboard
 
-## 🔧 Configuration
+The administrator dashboard monitors IoT telemetry from coworking spaces in real time.
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `NEXT_PUBLIC_API_BASE_URL` | Backend API URL | `http://localhost:3009/api` |
-| `API_KEY` | API Key (required, server-side only) | - |
-| `NEXT_PUBLIC_WS_BASE_URL` | WebSocket URL | `ws://localhost:3009/telemetry` |
+Telemetry includes:
 
-**Security**: The `API_KEY` is kept server-side only (no `NEXT_PUBLIC_` prefix). All API operations use Next.js Server Actions to prevent key exposure in the client bundle.
+* Temperature
+* Humidity
+* CO₂
+* Occupancy
+* Power
 
-## 🏗️ Project Structure
+The application also supports updating device configuration parameters such as:
 
-```
-app/              # Next.js routes (spaces, reservations, admin)
-components/       # React components
-lib/             # API client and utilities
-types/           # TypeScript definitions
-```
+* Sampling interval
+* CO₂ threshold
 
-## 🎨 Technologies
+Instead of continuously polling the backend, the dashboard receives telemetry through a **WebSocket connection**.
 
-- Next.js 16, React 19, TypeScript
-- Tailwind CSS, Lucide React
-- React Hook Form, Zod
-- Docker, Docker Compose
-
-## 🔍 Troubleshooting
-
-**API Connection Error:**
-- Verify backend is running on port 3009
-- Check API key in `.env`
-
-**Docker Issues:**
-```bash
-docker-compose down -v
-docker-compose up --build
-```
-
-**Dependencies:**
-```bash
-rm -rf node_modules pnpm-lock.yaml
-pnpm install
+```text
+IoT Device / Simulator
+        │
+        │ MQTT
+        ▼
+┌─────────────────────┐
+│       Backend       │
+│   MQTT Subscriber   │
+└──────────┬──────────┘
+           │
+           │ WebSocket
+           ▼
+┌─────────────────────┐
+│   Next.js Admin     │
+│     Dashboard       │
+└─────────────────────┘
 ```
 
 ---
 
-**Note**: Ensure the backend API is running before starting the frontend.
+## API Key Security
+
+The backend API requires authentication through an API key.
+
+Rather than exposing this key through a `NEXT_PUBLIC_*` environment variable, the application keeps it **server-side only**:
+
+```env
+API_KEY=your_api_key_here
+```
+
+API operations are executed through **Next.js Server Actions**, preventing the API key from being included in the browser bundle.
+
+The browser only receives the data required to render the application.
+
+---
+
+## Configuration
+
+Create a `.env` file:
+
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:3009/api
+API_KEY=your_api_key_here
+NEXT_PUBLIC_WS_BASE_URL=ws://localhost:3009/telemetry
+```
+
+| Variable                   | Purpose                        | Default                         |
+| -------------------------- | ------------------------------ | ------------------------------- |
+| `NEXT_PUBLIC_API_BASE_URL` | Backend REST API               | `http://localhost:3009/api`     |
+| `API_KEY`                  | Server-side API authentication | Required                        |
+| `NEXT_PUBLIC_WS_BASE_URL`  | Telemetry WebSocket            | `ws://localhost:3009/telemetry` |
+
+---
+
+## Running Locally
+
+### Prerequisites
+
+* Node.js 18+
+* pnpm
+* Running backend API
+
+### 1. Install dependencies
+
+```bash
+pnpm install
+```
+
+### 2. Configure environment
+
+Create the `.env` file using the configuration above.
+
+### 3. Start the application
+
+```bash
+pnpm dev
+```
+
+Open:
+
+```text
+http://localhost:3000
+```
+
+---
+
+## Running with Docker
+
+The frontend can also run in a containerized environment.
+
+```bash
+docker compose up --build
+```
+
+Then open:
+
+```text
+http://localhost:3000
+```
+
+Useful commands:
+
+```bash
+# Stop containers
+docker compose down
+
+# Run in background
+docker compose up -d
+
+# Follow logs
+docker compose logs -f web
+```
+
+Hot reload is supported through Docker Compose Watch.
+
+---
+
+## Project Structure
+
+```text
+app/              # Next.js routes
+                   # spaces, reservations, admin
+
+components/       # Reusable React components
+
+lib/              # API client and utilities
+
+types/            # TypeScript definitions
+```
+
+---
+
+## Full-Stack Architecture
+
+The frontend and backend are maintained as separate repositories but form a single system.
+
+```text
+┌─────────────────────────────┐
+│       Next.js Frontend      │
+│                             │
+│  Spaces                     │
+│  Reservations               │
+│  Admin IoT Dashboard        │
+│  Server Actions             │
+└──────────────┬──────────────┘
+               │
+        REST + WebSocket
+               │
+               ▼
+┌─────────────────────────────┐
+│       Express Backend       │
+│                             │
+│  REST API                   │
+│  Business Rules             │
+│  MQTT                       │
+│  WebSockets                 │
+│  Prisma                     │
+└──────────────┬──────────────┘
+               │
+               ▼
+          PostgreSQL
+```
+
+---
+
+## Technical Assessment Context
+
+This application was built against a **written external specification as part of a technical assessment with a maximum duration of 2 days**.
+
+The core frontend requirements included workspace visualization, reservation management with pagination, form validation, API authentication, error handling, and state management.
+
+The specification also included a **bonus administrator dashboard with real-time IoT telemetry**, while Docker/containerization was an **optional requirement worth extra points**.
+
+The corresponding backend implements the REST API, PostgreSQL persistence, reservation business rules, MQTT integration, WebSocket broadcasting, automated testing, and multi-environment Docker setup.
+
+👉 [View the Backend Repository](https://github.com/ismaelrodino2/Practical-Test-Darien-Technology-Backend)
