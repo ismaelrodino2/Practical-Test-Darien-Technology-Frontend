@@ -6,7 +6,7 @@ Frontend for a coworking workspace reservation system developed as part of a **D
 
 The application provides workspace discovery, reservation management, validation and error handling, plus an admin dashboard that receives IoT telemetry in real time.
 
-**Backend:** [Practical-Test-Darien-Technology-Backend](https://github.com/ismaelrodino2/Practical-Test-Darien-Technology-Backend)
+**Backend:** [Practical-Test-Darien-Technology-Backend](https://github.com/ismaelrodino2/workspace-reservation-api)
 
 ---
 
