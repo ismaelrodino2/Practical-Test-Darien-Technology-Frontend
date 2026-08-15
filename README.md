@@ -239,4 +239,4 @@ The specification also included a **bonus administrator dashboard with real-time
 
 The corresponding backend implements the REST API, PostgreSQL persistence, reservation business rules, MQTT integration, WebSocket broadcasting, automated testing, and multi-environment Docker setup.
 
-👉 [View the Backend Repository](https://github.com/ismaelrodino2/Practical-Test-Darien-Technology-Backend)
+👉 [View the Backend Repository](https://github.com/ismaelrodino2/workspace-reservation-api)
