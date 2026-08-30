@@ -1,8 +1,7 @@
-// Admin dashboard page - Server Component
-
 import AdminDashboardClient from './AdminDashboardClient';
 
-// Server-side API key (not exposed to client bundle)
+// API key is read on the server and passed to the client for WebSocket authentication.
+// In this exercise setup, it is intentionally kept simple for real-time dashboard access.
 const API_KEY = process.env.API_KEY || '';
 
 export default function AdminDashboardPage() {
